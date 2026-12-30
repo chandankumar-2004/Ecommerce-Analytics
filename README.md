@@ -1,27 +1,33 @@
-E-COMMERCE ANALYTICS 
+# Ecommerce Sales Analysis (SQL + Python)
 
-Project Overview
-Data analytics portfolio project analyzing e-commerce transaction data using SQL, Python, and MySQL. Built with the Online Retail II dataset from UCI Machine Learning Repository.
+Exploratory data analysis of the UK Online Retail dataset from the UCI Machine Learning Repository, using MySQL for querying and Python for loading and cleaning the data.
 
-Key Metrics
-Total Revenue: £8,832,003.26
-Unique Customers: 4,312
+## Dataset
 
-Key Insights
-United Kingdom generates 84 percent of total revenue ($7,414,755.95).
-Premium customers (15.8 percent) contribute 57.1 percent of revenue.
+- **Source:** UCI Machine Learning Repository, Online Retail dataset
+- **Raw rows:** 541,909 transactions
+- **Period:** December 2010 to December 2011
+- **Cleaned rows:** 391,183 valid transactions after removing cancellations, missing customer IDs, and non-positive quantities and prices
 
-Tools Used
-MySQL Workbench: Database design and SQL queries
-Python: Data cleaning and analysis
-Pandas: Data manipulation
-Jupyter Notebook: Exploratory data analysis
-SQL: Customer segmentation and product analysis
+## Key Findings
 
-Project Files
-README.md: Project documentation
-Schema.sql: Database table structures
-Queries.sql: SQL analysis queries
-EDA.ipynb: Data exploration notebook
-data_loader.ipynb: Data loading script
+- **Total revenue:** £8,832,003.26
+- **Top country:** United Kingdom, £7,414,755.95 (83.95% of revenue)
+- **Top customer:** Customer 14646, £279,489.02
+- **Top product:** PAPER CRAFT, LITTLE BIRDIE, £168,469.60
+- **Peak month:** November 2011, £1,161,817.38
+- **Repeat customers:** 65.56% (2,845 of 4,339 customers ordered more than once)
+- **Average order value:** £534.40
 
+## Project Files
+
+- `Schema.sql` - table creation
+- `Queries.sql` - analysis queries
+- `data_loader.ipynb` - loads the cleaned data into MySQL
+- `EDA.ipynb` - exploratory analysis
+
+## Setup
+
+1. Run `Schema.sql` in MySQL to create the database and table.
+2. Run `data_loader.ipynb` to load the cleaned data.
+3. Run the queries in `Queries.sql`, or open `EDA.ipynb` for the full analysis.
