@@ -10,7 +10,7 @@ LIMIT 10;
 
 
 -- Query 2 - Month-wise Revenue:
-SELECT transaction_month, SUM(revenue) AS monthly_revenue, COUNT(*) AS total_orders
+SELECT transaction_month, SUM(revenue) AS monthly_revenue, COUNT(DISTINCT invoice_no) AS total_orders
 FROM transactions
 GROUP BY transaction_month
 ORDER BY transaction_month;
@@ -36,7 +36,7 @@ SELECT SUM(revenue) as total_revenue FROM transactions;
 SELECT COUNT(DISTINCT customer_id) as total_customers FROM transactions;
 
 -- 7. Total Orders
-SELECT COUNT(*) as total_orders FROM transactions;
+SELECT COUNT(DISTINCT invoice_no) as total_orders FROM transactions;
 
 -- 8. Top Product by Revenue
 SELECT p.product_name, SUM(t.revenue) as revenue
@@ -51,3 +51,24 @@ SELECT transaction_month, SUM(revenue) as monthly_revenue
 FROM transactions
 GROUP BY transaction_month
 ORDER BY transaction_month;
+
+-- 10. Average order value
+SELECT ROUND(SUM(revenue) / COUNT(DISTINCT invoice_no), 2) AS avg_order_value
+FROM transactions;
+
+-- 11. Repeat customers
+SELECT COUNT(*) AS repeat_customers
+FROM (
+    SELECT customer_id
+    FROM transactions
+    GROUP BY customer_id
+    HAVING COUNT(DISTINCT invoice_no) > 1
+) t;
+
+-- 12. Top 10 products by revenue
+SELECT p.product_name, ROUND(SUM(t.revenue), 2) AS revenue
+FROM transactions t
+JOIN products p ON t.stock_code = p.stock_code
+GROUP BY p.product_name
+ORDER BY revenue DESC
+LIMIT 10;
