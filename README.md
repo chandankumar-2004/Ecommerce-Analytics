@@ -1,13 +1,13 @@
 # Ecommerce Sales Analysis (SQL + Python)
 
-Exploratory data analysis of the UK Online Retail dataset from the UCI Machine Learning Repository, using MySQL for querying and Python for loading and cleaning the data.
+Exploratory data analysis of the Online Retail II dataset from the UCI Machine Learning Repository, using MySQL for querying and Python for loading and cleaning the data.
 
 ## Dataset
 
-- **Source:** UCI Machine Learning Repository, Online Retail dataset
-- **Raw rows:** 541,909 transactions
+- **Source:** UCI Machine Learning Repository, Online Retail II dataset
+- **Raw rows:** 525,461 transactions
 - **Period:** December 2010 to December 2011
-- **Cleaned rows:** 391,183 valid transactions after removing cancellations, missing customer IDs, and non-positive quantities and prices
+- **Cleaned rows:** 407,664 transactions, 4,312 customers and 4,017 products after removing cancellations, missing customer IDs, and non-positive quantities and prices
 
 ## Key Findings
 
