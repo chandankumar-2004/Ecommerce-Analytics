@@ -16,7 +16,7 @@ Exploratory data analysis of the Online Retail II dataset from the UCI Machine L
 - **Top customer:** Customer 14646, £279,489.02
 - **Top product:** PAPER CRAFT, LITTLE BIRDIE, £168,469.60
 - **Peak month:** November 2011, £1,161,817.38
-- **Repeat customers:** 65.56% (2,845 of 4,339 customers ordered more than once)
+- **Repeat customers:** 66.0% (2,845 of 4,312 customers ordered more than once)
 - **Average order value:** £534.40
 
 ## Project Files
